@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'click_interface = ur5_click_control.click_interface:main'
         ],
     },
 )

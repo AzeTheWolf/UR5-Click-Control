@@ -1,0 +1,12 @@
+# ROS build files
+build/
+install/
+log/
+
+# Python caches
+__pycache__/
+.pyc
+
+# IDE configs
+.vscode
+.idea
