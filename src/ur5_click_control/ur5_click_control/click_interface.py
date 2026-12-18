@@ -52,9 +52,18 @@ class ClickInterface(Node):
         if self.frame is not None:
             canvas = cv2.resize(self.frame, (self.width, self.height))
         else:
-            canvas = np.zeros((self.width, self.height, 3), dtype=np.uint8)
+            canvas = np.zeros((self.height, self.width, 3), dtype=np.uint8)
             if self.use_camera:
                 self.get_logger().warn('Brak obrazu z /image_raw')
+                cv2.putText(canvas, 'Brak obrazu z /image_raw', (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+
+        middle = self.height // 2
+        cv2.line(canvas, (0, middle), (self.width, middle), (0, 255, 255), 2)
+        cv2.putText(canvas, "Ramie w gore", (20, middle - 15), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+        cv2.putText(canvas, "Ramie w dol", (20, middle + 35), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 128, 255), 2)
+
+        if self.last_click is not None:
+            cv2.circle(canvas, self.last_click, 8, (255, 0, 255), -1)
 
         cv2.imshow(self.window_name, canvas)
         cv2.setMouseCallback(self.window_name, self.click_event)
