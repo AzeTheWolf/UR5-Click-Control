@@ -54,6 +54,7 @@ class ArucoDetector(Node):
 
         middle = height // 2
 
+        self.render(frame, width, height)
         if ids is not None and len(ids) > 0:
 
             cv2.aruco.drawDetectedMarkers(frame, corners, ids)
@@ -63,6 +64,14 @@ class ArucoDetector(Node):
             self.get_logger().info(f"Wykryto: {int(cx), int(cy)}")
 
             side = "powyżej" if cy < middle / 2 else "poniżej"
+            cv2.putText(frame,
+                        f'ID {int(ids[0][0])}: {side} linii',
+                        (20, 40),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.8,
+                        (0, 255, 0),
+                        2
+            )
 
             self.get_logger().info(f"Znacznik {side} środka")
             self.publish_point(cx, cy, height)
@@ -83,6 +92,9 @@ class ArucoDetector(Node):
         msg.z = float(height)
         self.point_publisher.publish(msg)
         self.last_publish_time = now
+
+    def render(self, image, width, height):
+        cv2.line(image, (0, height//2), (width, height//2), (0, 255, 255), 2)
 
 def main(args=None):
     rclpy.init(args=args)
