@@ -63,7 +63,7 @@ class ArucoDetector(Node):
             cv2.circle(frame, (int(cx), int(cy)), 8, (255, 0, 0), -1)
             self.get_logger().info(f"Wykryto: {int(cx), int(cy)}")
 
-            side = "powyżej" if cy < middle / 2 else "poniżej"
+            side = "powyzej" if cy < middle else "ponizej"
             cv2.putText(frame,
                         f'ID {int(ids[0][0])}: {side} linii',
                         (20, 40),
