@@ -1,0 +1,49 @@
+services:
+  ur5_control:
+    image: ur5_click_control:latest
+    command:
+      - ros2
+      - launch
+      - ur5_click_control
+      - ur5_click_control.launch.py
+      - robot_ip:=127.0.0.1
+      - ur_type:=ur5e
+      - input:=aruco
+    network_mode: host
+    ipc: host
+    stdin_open: true
+    tty: true
+    depends_on:
+      ursim:
+        condition: service_healthy
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    devices:
+      - /dev/video0:/dev/video0
+      - /dev/video1:/dev/video1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+  ursim:
+    image: universalrobots/ursim_e-series
+    container_name: ursim
+    network_mode: host
+    environment:
+    - ROBOT_MODEL=UR5e
+    volumes:
+      - ./urcaps/externalcontrol-1.0.5.urcap:/ursim/programs/externalcontrol-1.0.5.urcap
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/29999' 2>/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
