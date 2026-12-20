@@ -64,7 +64,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'params_file',
-            default_value=PathJointSubstitution([FindPackageShare('ur5_click_control'), 'config', 'params.yaml'])
+            default_value=PathJoinSubstitution([FindPackageShare('ur5_click_control'), 'config', 'params.yaml'])
         )
     ]
 
@@ -105,11 +105,15 @@ def generate_launch_description():
         parameters=[params_file, {'mode': mode}],
     )
 
-    ur_driver = Node(
+    ur_driver = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            PathJoinSubstitution([FindPackageShare('ur_robot_driver'), 'launch', 'ur_control_launch.py'])
+            PathJoinSubstitution([FindPackageShare('ur_robot_driver'), 'launch', 'ur_control.launch.py'])
         ),
-        launch_arguments={'ur_type': ur_type, 'robot_ip': robot_ip, 'launch_rviz': launch_rviz}.items(),
+        launch_arguments={
+            'ur_type': ur_type,
+            'robot_ip': robot_ip,
+            'launch_rviz': launch_rviz,
+        }.items(),
         condition=IfCondition(launch_driver),
     )
 
