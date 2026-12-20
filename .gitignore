@@ -10,3 +10,7 @@ __pycache__/
 # IDE configs
 .vscode
 .idea
+
+# Distribution files
+docker/urcaps
+!docker/urcaps/README.txt
