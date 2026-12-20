@@ -1,0 +1,24 @@
+# Typy wartosci musza zgadzac sie z wartosciami domyslnymi w kodzie
+# (np. 512 to int, 2.0 to float).
+ur5_controller:
+  ros__parameters:
+    mode: "lift"          # "lift" = ramie gora/dol, "pan" = obrot podstawy
+    step: 0.2             # krok ruchu [rad]
+    move_duration: 2.0    # czas jednego ruchu [s]
+    window_height: 512    # uzywane, gdy Point.z == 0
+    lift_min: -1.57
+    lift_max: 0.0
+    pan_min: -3.14
+    pan_max: 3.14
+
+click_interface:
+  ros__parameters:
+    window_width: 700
+    window_height: 512
+    use_camera_background: true
+
+aruco_detector:
+  ros__parameters:
+    dictionary: "DICT_4X4_50"
+    publish_period: 0.5
+    show_window: true
