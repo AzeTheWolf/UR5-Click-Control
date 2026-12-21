@@ -76,6 +76,7 @@ def generate_launch_description():
         executable='usb_cam_node_exe',
         name='usb_cam',
         output='screen',
+        parameters=[params_file],
         condition=IfCondition(use_camera),
     )
 

@@ -22,3 +22,11 @@ aruco_detector:
     dict_name: "DICT_4X4_50"
     publish_period: 0.5
     show_window: true
+
+usb_cam:
+  ros__parameters:
+    video_device: "/dev/video0"
+    pixel_format: "mjpeg2rgb"   # kamery obslugujace tylko MJPEG
+    image_width: 640
+    image_height: 480
+    framerate: 30.0
