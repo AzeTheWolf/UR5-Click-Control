@@ -19,6 +19,6 @@ click_interface:
 
 aruco_detector:
   ros__parameters:
-    dictionary: "DICT_4X4_50"
+    dict_name: "DICT_4X4_50"
     publish_period: 0.5
     show_window: true
