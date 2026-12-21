@@ -54,7 +54,7 @@ class ClickInterface(Node):
         else:
             canvas = np.zeros((self.height, self.width, 3), dtype=np.uint8)
             if self.use_camera:
-                self.get_logger().warn('Brak obrazu z /image_raw')
+                self.get_logger().warn('Brak obrazu z /image_raw', throttle_duration_sec=2.0)
                 cv2.putText(canvas, 'Brak obrazu z /image_raw', (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
 
         middle = self.height // 2
