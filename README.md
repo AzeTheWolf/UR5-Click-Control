@@ -59,10 +59,6 @@ colcon build --symlink-install --packages-select ur5_click_control
 source install/setup.bash
 ```
 
-Aby uniknąć potrzeby wpisywania `source` w każdym terminalu należy użyć komendy:
-```bash
-echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
-```
 
 ## Uruchomienie projektu w instrukcji krokowej:
 
@@ -192,15 +188,25 @@ Plik `docker/docker-compose.yaml` uruchamia symulator i projekt (w trybie ArUco)
 2. Zbuduj obraz (`./docker/build.sh`), zezwól kontenerom na otwieranie okien i uruchom całość:
 
    ```bash
+   cd docker
    xhost +local:root
-   docker compose -f docker/docker-compose.yaml up
    ```
 
-3. Otwórz PolyScope pod adresem http://localhost:6080/vnc.html. Przy pierwszym uruchomieniu zainstaluj URCap: menu -> **Settings** -> **System** -> **URCaps** -> **+** -> plik `externalcontrol-1.0.5.urcap` z folderu `programs` -> **Restart**.
-4. Włącz robota (ON -> START), w węźle External Control ustaw Host IP na `127.0.0.1` i naciśnij **Play**.
-5. Zatrzymanie: `Ctrl+C`, a potem `docker compose -f docker/docker-compose.yaml down`.
+   Wersja dla komputerów bez karty graficznej
+   ```bash
+   docker compose up -d
+   ```
+   Wersja dla komputerów z kartą graficzną NVidia
+   ```bash
+   docker compose -f docker-compose.yaml -f nvidia.compose.yaml up -d
+   ```
 
-Plik Compose rezerwuje kartę graficzną NVIDIA i przekazuje kamery `/dev/video0` oraz `/dev/video1`. Na komputerze bez NVIDIA (np. w maszynie wirtualnej) należy usunąć z niego sekcję `deploy`, a na komputerze z jedną kamerą – nieistniejące urządzenie z listy `devices`.
+3. Przy pierwszym uruchomieniu PolyScope zainstaluj URCap: menu -> **Settings** -> **System** -> **URCaps** -> **+** -> plik `externalcontrol-1.0.5.urcap` z folderu `programs`.
+4. Włącz robota (ON -> START), w węźle External Control ustaw Host IP na `127.0.0.1` i naciśnij **Play**.
+5. Zatrzymanie: `docker compose down`.
+
+Plik Compose przekazuje kamery `/dev/video0` oraz `/dev/video1`. Na komputerze bez kamery należy usunąć sekcję `devices`.
+
 
 ## Rozwiązywanie potencjalnych problemów
 
