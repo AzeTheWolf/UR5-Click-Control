@@ -189,9 +189,12 @@ Plik `docker/docker-compose.yaml` uruchamia symulator i projekt (w trybie ArUco)
 
    ```bash
    cd docker
-   xhost +local:root
+   xhost +local:docker
    ```
+   
+   Alternatywnie, zbudowany obraz dostępny jest w zakładce [Releases](https://github.com/AzeTheWolf/UR5-Click-Control/releases)
 
+   **Uruchomienie**
    Wersja dla komputerów bez karty graficznej
    ```bash
    docker compose up -d
