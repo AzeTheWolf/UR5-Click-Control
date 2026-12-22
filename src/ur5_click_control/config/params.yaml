@@ -27,6 +27,6 @@ usb_cam:
   ros__parameters:
     video_device: "/dev/video0"
     pixel_format: "mjpeg2rgb"   # kamery obslugujace tylko MJPEG
-    image_width: 320
-    image_height: 240
+    image_width: 640
+    image_height: 480
     framerate: 30.0
