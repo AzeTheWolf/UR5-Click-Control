@@ -25,13 +25,7 @@ services:
       - /dev/video1:/dev/video1
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+
   ursim:
     image: universalrobots/ursim_e-series
     container_name: ursim
